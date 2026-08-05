@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Poppins:wght@200;300;400;500&display=swap" rel="stylesheet"><style>
+body{margin:0;background:#e9e2d6;font-family:Poppins,system-ui,sans-serif}
+a{color:#8B5E3C}a:hover{color:#2B1810}
+.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(74,44,28,.12);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}
+.dv-tid{font:500 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#2B1810;color:#F4ECDE;border-radius:4px;text-decoration:none}
+.dv-tname{font:400 13px/1.2 Poppins,sans-serif;color:#3A2318}
+.dv-opts{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
+.dv-oid{font:500 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(74,44,28,.1);color:#3A2318;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:300 11.5px/1.3 Poppins,sans-serif;color:rgba(58,35,24,.6)}
+.dv-opt:target .dv-oid{background:#8B5E3C;color:#fff}
+.dv-next{margin:24px 0 0;font:300 12px/1.6 Poppins,sans-serif;color:rgba(58,35,24,.55)}
+@keyframes sb-drift{0%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(1.5deg)}100%{transform:translateY(0) rotate(0deg)}}
+@keyframes sb-pulse{0%{opacity:.25}50%{opacity:.7}100%{opacity:.25}}
+@keyframes sb-load{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+</style></helmet>
+
+<section style="padding:52px 44px 44px;background:#F4ECDE;border-bottom:1px solid rgba(74,44,28,.12)">
+<div style="max-width:1040px;display:flex;flex-direction:column;gap:30px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font:400 9.5px/1 Poppins,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#C2A15C">Design brief · mobile app</div>
+<h1 style="margin:0;font:300 48px/1.02 'Cormorant Garamond',serif;color:#3A2318;letter-spacing:-.01em">Soulfull <em style="font-style:italic;color:#8B5E3C">Bites</em>, in the hand.</h1>
+<p style="margin:0;max-width:620px;font:300 14px/1.75 Poppins,sans-serif;color:rgba(58,35,24,.72);text-wrap:pretty">The site is a scroll-driven story that ends in a shop. A phone can't hold a 3,000px parallax horizon, so the app inverts it: the shop is the surface, the story is the texture underneath. Same palette, same serif, same air.</p>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:1px;background:rgba(74,44,28,.14);border:1px solid rgba(74,44,28,.14);border-radius:14px;overflow:hidden">
+<div style="background:#F4ECDE;padding:20px 22px;display:flex;flex-direction:column;gap:9px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">Taken from your site</div>
+<div style="font:300 12.5px/1.7 Poppins,sans-serif;color:rgba(58,35,24,.78)">Cream + cocoa gradient horizon, Cormorant-style display serif with an italic second line, wide-tracked uppercase labels, fully-round cocoa pills, soft tan cards. Three flavour lines, 72-hour stone-grind, ₹ / Razorpay, reviews that unlock after delivery.</div>
+</div>
+<div style="background:#F4ECDE;padding:20px 22px;display:flex;flex-direction:column;gap:9px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">Decisions I made for you</div>
+<div style="font:300 12.5px/1.7 Poppins,sans-serif;color:rgba(58,35,24,.78)">Job to be done: discover → buy → come back for the drop. Phone + OTP sign-in, guest browsing. Lyrical copy on story surfaces, plain copy on bag, checkout and tracking. iOS frame, one design for both platforms.</div>
+</div>
+<div style="background:#F4ECDE;padding:20px 22px;display:flex;flex-direction:column;gap:9px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">Still need from you</div>
+<div style="font:300 12.5px/1.7 Poppins,sans-serif;color:rgba(58,35,24,.78)">The GitHub URL (you picked it but didn't paste it), real SKUs and ₹ prices — your catalog loads client-side so I couldn't read it — and product photography. Every image here is a labelled placeholder; prices are plausible guesses.</div>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:11px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">Palette</div>
+<div style="display:flex;gap:0;border-radius:10px;overflow:hidden;border:1px solid rgba(74,44,28,.14)">
+<div style="width:62px;height:62px;background:#F4ECDE"></div>
+<div style="width:62px;height:62px;background:#E3CFB0"></div>
+<div style="width:62px;height:62px;background:#C2A15C"></div>
+<div style="width:62px;height:62px;background:#8B5E3C"></div>
+<div style="width:62px;height:62px;background:#4A2C1C"></div>
+<div style="width:62px;height:62px;background:#2B1810"></div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:11px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">Type</div>
+<div style="display:flex;align-items:baseline;gap:16px">
+<div style="font:300 34px/1 'Cormorant Garamond',serif;color:#3A2318">Cormorant <em style="font-style:italic;color:#8B5E3C">Garamond</em></div>
+<div style="font:300 12px/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(58,35,24,.6)">Poppins 300 · 500</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">The app — one live prototype, plus three motion treatments for the product reveal</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Working prototype · 16 screens · tap anything</div>
+<div style="display:flex;gap:22px;align-items:flex-start">
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div data-screen-label="{{ screenLabel }}" style="height:874px;display:flex;flex-direction:column;overflow:hidden;background:#F4ECDE;font-family:Poppins,system-ui,sans-serif;color:#3A2318;position:relative">
+
+<sc-if value="{{ isSplash }}" hint-placeholder-val="{{ true }}">
+<div onClick="{{ nav.onboard }}" style="position:absolute;inset:0;background:linear-gradient(176deg,#F4ECDE 0%,#E3CFB0 42%,#8B5E3C 72%,#2B1810 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;cursor:pointer;z-index:80">
+<div style="font:400 11px/1 Poppins,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(58,35,24,.5)">Est. 2026 · Handmade</div>
+<div style="font:300 52px/1 'Cormorant Garamond',serif;color:#3A2318;text-align:center">Soulfull<br><em style="font-style:italic;color:#F4ECDE">Bites.</em></div>
+<div style="width:132px;height:1px;background:rgba(244,236,222,.35);overflow:hidden"><div style="height:1px;background:#F4ECDE;transform-origin:left;animation:sb-load 2.2s linear forwards"></div></div>
+<div style="font:300 11px/1 Poppins,sans-serif;letter-spacing:.16em;color:rgba(244,236,222,.7)">Melting the finest cocoa…</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOnboard }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:linear-gradient(172deg,#F4ECDE 0%,#EBDCC4 38%,#B98A5F 78%,#3A2318 100%);display:flex;flex-direction:column;z-index:70">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:58px 24px 0">
+<div style="font:400 13px/1 'Cormorant Garamond',serif;letter-spacing:.14em;color:#3A2318">SoulfullBites</div>
+<div onClick="{{ nav.home }}" style="font:300 10px/1 Poppins,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(58,35,24,.55);cursor:pointer;padding:14px 4px">Skip</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 30px;gap:18px">
+<div style="font:400 9.5px/1 Poppins,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#C2A15C">{{ onb.eyebrow }}</div>
+<div style="font:300 44px/1.04 'Cormorant Garamond',serif;color:#3A2318">{{ onb.title }}<br><em style="font-style:italic;color:#8B5E3C">{{ onb.titleItalic }}</em></div>
+<div style="max-width:290px;font:300 13px/1.75 Poppins,sans-serif;color:rgba(58,35,24,.7);text-wrap:pretty">{{ onb.body }}</div>
+</div>
+<div style="padding:0 24px 54px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;gap:7px">
+<sc-for list="{{ onbDots }}" as="d" hint-placeholder-count="3"><div style="height:2px;flex:1;background:{{ d.bg }}"></div></sc-for>
+</div>
+<div onClick="{{ onb.next }}" style="display:flex;align-items:center;justify-content:center;height:54px;border-radius:999px;background:#2B1810;color:#F4ECDE;font:500 10.5px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer">{{ onb.cta }}</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:#F4ECDE;display:flex;flex-direction:column;z-index:70">
+<div style="padding:58px 24px 0"><div onClick="{{ nav.back }}" style="width:44px;height:44px;display:flex;align-items:center;font:300 20px/1 'Cormorant Garamond',serif;color:#3A2318;cursor:pointer">←</div></div>
+<div style="flex:1;padding:12px 26px 0;display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font:400 9.5px/1 Poppins,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#C2A15C">The Inner Circle</div>
+<div style="font:300 38px/1.05 'Cormorant Garamond',serif;color:#3A2318">Stay close to<br><em style="font-style:italic;color:#8B5E3C">every new batch.</em></div>
+<div style="font:300 12.5px/1.7 Poppins,sans-serif;color:rgba(58,35,24,.65)">We text you once a week when the batch is cut. Nothing else.</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:12px;height:56px;padding:0 18px;border:1px solid rgba(139,94,60,.28);border-radius:14px;background:rgba(227,207,176,.24)">
+<span style="font:300 13px/1 Poppins,sans-serif;color:rgba(58,35,24,.55)">+91</span>
+<span style="width:1px;height:20px;background:rgba(139,94,60,.24)"></span>
+<input type="tel" placeholder="98765 43210" style="flex:1;border:none;background:transparent;outline:none;font:300 14px/1 Poppins,sans-serif;letter-spacing:.08em;color:#3A2318">
+</div>
+<div style="display:flex;gap:10px">
+<sc-for list="{{ otpBoxes }}" as="b" hint-placeholder-count="4"><div style="flex:1;height:60px;border:1px solid rgba(139,94,60,.28);border-radius:14px;display:flex;align-items:center;justify-content:center;font:300 24px/1 'Cormorant Garamond',serif;color:#3A2318;background:rgba(227,207,176,.16)">{{ b.v }}</div></sc-for>
+</div>
+<div style="font:300 11px/1 Poppins,sans-serif;color:rgba(58,35,24,.45);letter-spacing:.04em">Resend code in 0:24</div>
+</div>
+</div>
+<div style="padding:0 26px 54px"><div onClick="{{ nav.home }}" style="display:flex;align-items:center;justify-content:center;height:54px;border-radius:999px;background:#2B1810;color:#F4ECDE;font:500 10.5px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer">Verify &amp; Continue</div></div>
+</div>
+</sc-if>
+
+<div style="flex:1;overflow:auto;position:relative">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+<div>
+<div style="position:relative;padding:56px 22px 30px;background:linear-gradient(178deg,#F4ECDE 0%,#F1E6D6 46%,#E3CFB0 78%,#C79E72 100%);overflow:hidden">
+<div style="position:absolute;top:120px;right:-26px;width:150px;height:190px;border-radius:14px;background:repeating-linear-gradient(38deg,rgba(43,24,16,.5) 0 7px,rgba(43,24,16,.34) 7px 14px);animation:sb-drift 7s ease-in-out infinite;display:flex;align-items:flex-end;padding:9px;box-sizing:border-box"><span style="font:400 7px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:rgba(244,236,222,.8)">hero / bar shot<br>cut-out png</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2">
+<div style="font:400 14px/1 'Cormorant Garamond',serif;letter-spacing:.14em;color:#3A2318">SoulfullBites</div>
+<div onClick="{{ nav.bag }}" style="height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer">
+<span style="font:300 10px/1 Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#3A2318">Bag</span>
+<span style="min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:#2B1810;color:#F4ECDE;font:400 10px/20px Poppins,sans-serif;text-align:center">{{ bagCount }}</span>
+</div>
+</div>
+<div style="position:relative;z-index:2;margin-top:78px;display:flex;flex-direction:column;gap:16px;max-width:230px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#C2A15C">Est. 2026 · Handmade</div>
+<div style="font:300 44px/1.02 'Cormorant Garamond',serif;color:#3A2318">Soulfull<br><em style="font-style:italic;color:#8B5E3C">Bites.</em></div>
+<div style="font:300 12.5px/1.7 Poppins,sans-serif;color:rgba(58,35,24,.72);text-wrap:pretty">Every bite is a story told in cacao.</div>
+<div onClick="{{ nav.shop }}" style="margin-top:6px;align-self:flex-start;display:flex;align-items:center;justify-content:center;height:48px;padding:0 26px;border-radius:999px;background:#2B1810;color:#F4ECDE;font:500 10px/1 Poppins,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer">Shop the Collection</div>
+</div>
+</div>
+
+<div style="padding:26px 22px 0;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#C2A15C">This week · Batch No. 14</div>
+<div style="font:300 10px/1 Poppins,sans-serif;letter-spacing:.1em;color:rgba(58,35,24,.5)">Hour {{ grindHour }} / 72</div>
+</div>
+<div style="height:2px;background:rgba(139,94,60,.2);border-radius:2px;overflow:hidden"><div style="height:2px;width:{{ grindPct }};background:#8B5E3C"></div></div>
+<div style="font:300 12px/1.7 Poppins,sans-serif;color:rgba(58,35,24,.62);text-wrap:pretty">Stone-grinding now. Cut Friday, dispatched Saturday. Orders placed before Thursday ride this batch.</div>
+</div>
+
+<div style="padding:30px 0 0">
+<div style="padding:0 22px 14px;font:300 26px/1.1 'Cormorant Garamond',serif;color:#3A2318">Three ways to <em style="font-style:italic;color:#8B5E3C">feel something.</em></div>
+<div style="display:flex;gap:12px;overflow:auto;padding:4px 22px 6px">
+<sc-for list="{{ products }}" as="p" hint-placeholder-count="3">
+<div onClick="{{ p.onOpen }}" style="flex:none;width:158px;display:flex;flex-direction:column;gap:10px;cursor:pointer">
+<div style="height:196px;border-radius:16px;background:{{ p.swatch }};display:flex;align-items:flex-end;padding:10px;box-sizing:border-box"><span style="font:400 7px/1.4 ui-monospace,Menlo,monospace;color:rgba(244,236,222,.82)">{{ p.ph }}</span></div>
+<div style="display:flex;flex-direction:column;gap:3px">
+<div style="font:400 15px/1.2 'Cormorant Garamond',serif;color:#3A2318">{{ p.name }}</div>
+<div style="font:300 10.5px/1.5 Poppins,sans-serif;color:rgba(58,35,24,.55)">{{ p.note }}</div>
+<div style="font:400 11.5px/1 Poppins,sans-serif;letter-spacing:.06em;color:#8B5E3C;padding-top:3px">{{ p.priceFmt }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div onClick="{{ nav.inspiration }}" style="margin:30px 22px 0;border-radius:18px;overflow:hidden;background:rgba(227,207,176,.34);border:1px solid rgba(139,94,60,.14);cursor:pointer">
+<div style="height:150px;background:repeating-linear-gradient(126deg,rgba(139,94,60,.3) 0 9px,rgba(139,94,60,.16) 9px 18px);display:flex;align-items:flex-end;padding:11px"><span style="font:400 7.5px/1.4 ui-monospace,Menlo,monospace;color:rgba(43,24,16,.6)">mountain kitchen / 16:9</span></div>
+<div style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:9px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#C2A15C">The Story</div>
+<div style="font:300 24px/1.12 'Cormorant Garamond',serif;color:#3A2318">Small Batch, <em style="font-style:italic;color:#8B5E3C">Big Soul.</em></div>
+<div style="font:300 12px/1.7 Poppins,sans-serif;color:rgba(58,35,24,.65);text-wrap:pretty">In our mountain kitchen, speed is the enemy of soul.</div>
+<div style="font:300 10px/1 Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8B5E3C;padding-top:4px">Read the story →</div>
+</div>
+</div>
+
+<div onClick="{{ nav.insider }}" style="margin:16px 22px 0;padding:20px 18px;border-radius:18px;background:#2B1810;display:flex;flex-direction:column;gap:8px;cursor:pointer">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#C2A15C">The Inner Circle</div>
+<div style="font:300 22px/1.14 'Cormorant Garamond',serif;color:#F4ECDE">First access to <em style="font-style:italic;color:#E3CFB0">limited drops.</em></div>
+<div style="font:300 11.5px/1.6 Poppins,sans-serif;color:rgba(244,236,222,.6)">Next drop opens in 2 days · 40 boxes</div>
+</div>
+
+<div style="height:34px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isShop }}" hint-placeholder-val="{{ false }}">
+<div style="padding:56px 22px 0">
+<div style="display:flex;flex-direction:column;gap:10px;padding-bottom:18px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#C2A15C">Artisanal Store</div>
+<div style="font:300 34px/1.04 'Cormorant Garamond',serif;color:#3A2318">Chocolate for <em style="font-style:italic;color:#8B5E3C">the Soul.</em></div>
+<div style="font:300 12px/1.7 Poppins,sans-serif;color:rgba(58,35,24,.65);max-width:290px;text-wrap:pretty">Small-batch, handmade bars shipped fresh from our kitchen to yours.</div>
+</div>
+<div style="display:flex;gap:8px;overflow:auto;padding:2px 0 20px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+<div onClick="{{ f.onSelect }}" style="flex:none;height:36px;padding:0 16px;border-radius:999px;display:flex;align-items:center;font:400 10px/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;background:{{ f.bg }};color:{{ f.fg }};border:1px solid {{ f.bd }}">{{ f.label }}</div>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 12px">
+<sc-for list="{{ shopList }}" as="p" hint-placeholder-count="4">
+<div onClick="{{ p.onOpen }}" style="display:flex;flex-direction:column;gap:9px;cursor:pointer">
+<div style="position:relative;height:214px;border-radius:16px;background:{{ p.swatch }};display:flex;align-items:flex-end;padding:10px;box-sizing:border-box">
+<span style="font:400 7px/1.4 ui-monospace,Menlo,monospace;color:rgba(244,236,222,.82)">{{ p.ph }}</span>
+<div onClick="{{ p.onAdd }}" style="position:absolute;top:9px;right:9px;width:32px;height:32px;border-radius:999px;background:rgba(244,236,222,.92);display:flex;align-items:center;justify-content:center;font:300 17px/1 'Cormorant Garamond',serif;color:#2B1810">+</div>
+</div>
+<div style="font:400 14.5px/1.25 'Cormorant Garamond',serif;color:#3A2318">{{ p.name }}</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:-4px">
+<span style="font:300 10px/1.4 Poppins,sans-serif;color:rgba(58,35,24,.5)">{{ p.weight }}</span>
+<span style="font:400 11.5px/1 Poppins,sans-serif;color:#8B5E3C">{{ p.priceFmt }}</span>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="margin:26px 0 0;padding:20px 18px;border-radius:18px;background:rgba(227,207,176,.34);border:1px solid rgba(139,94,60,.14);display:flex;flex-direction:column;gap:7px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#C2A15C">Fresh Dispatch</div>
+<div style="font:300 19px/1.2 'Cormorant Garamond',serif;color:#3A2318">Made in weekly micro-batches.</div>
+<div style="font:300 11.5px/1.65 Poppins,sans-serif;color:rgba(58,35,24,.62);text-wrap:pretty">Orders are prepared in limited runs so texture, aroma, and snap arrive at their best.</div>
+</div>
+<div style="height:34px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isProduct }}" hint-placeholder-val="{{ false }}">
+<div style="{{ revealStyle }}">
+<div style="position:relative;height:392px;background:{{ current.swatch }};display:flex;align-items:flex-end;padding:14px">
+<span style="font:400 8px/1.4 ui-monospace,Menlo,monospace;color:rgba(244,236,222,.85)">{{ current.ph }}</span>
+<div onClick="{{ nav.back }}" style="position:absolute;top:56px;left:16px;width:44px;height:44px;border-radius:999px;background:rgba(244,236,222,.9);display:flex;align-items:center;justify-content:center;font:300 19px/1 'Cormorant Garamond',serif;color:#2B1810;cursor:pointer">←</div>
+<div style="position:absolute;top:56px;right:16px;padding:0 14px;height:44px;border-radius:999px;background:rgba(244,236,222,.9);display:flex;align-items:center;font:400 9px/1 Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#2B1810">{{ current.badge }}</div>
+</div>
+<div style="padding:24px 22px 0;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:9px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#C2A15C">{{ current.line }}</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px">
+<div style="font:300 32px/1.06 'Cormorant Garamond',serif;color:#3A2318">{{ current.name }}</div>
+<div style="font:400 15px/1 Poppins,sans-serif;color:#8B5E3C;white-space:nowrap">{{ current.priceFmt }}</div>
+</div>
+<div style="font:300 12.5px/1.75 Poppins,sans-serif;color:rgba(58,35,24,.7);text-wrap:pretty">{{ current.desc }}</div>
+</div>
+
+<div style="padding:20px 18px;border-radius:18px;background:rgba(227,207,176,.34);border:1px solid rgba(139,94,60,.14);display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#C2A15C">The Melt</div>
+<div style="font:300 10px/1 Poppins,sans-serif;letter-spacing:.1em;color:rgba(58,35,24,.5)">{{ current.melt }}</div>
+</div>
+<sc-for list="{{ current.profile }}" as="r" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;font:300 10.5px/1 Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(58,35,24,.62)"><span>{{ r.label }}</span><span>{{ r.val }}</span></div>
+<div style="height:3px;border-radius:3px;background:rgba(139,94,60,.18);overflow:hidden"><div style="height:3px;width:{{ r.pct }};border-radius:3px;background:linear-gradient(90deg,#C2A15C,#8B5E3C 60%,#3A2318)"></div></div>
+</div>
+</sc-for>
+<div style="display:flex;flex-wrap:wrap;gap:7px;padding-top:2px">
+<sc-for list="{{ current.notes }}" as="n" hint-placeholder-count="3">
+<span style="height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(139,94,60,.26);display:flex;align-items:center;font:300 10px/1 Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8B5E3C">{{ n }}</span>
+</sc-for>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#C2A15C">Honest Ingredients</div>
+<div style="font:300 12px/1.8 Poppins,sans-serif;color:rgba(58,35,24,.68)">{{ current.ingredients }}</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:2px">
+<sc-for list="{{ promises }}" as="pr" hint-placeholder-count="3">
+<span style="height:30px;padding:0 12px;border-radius:8px;background:rgba(227,207,176,.4);display:flex;align-items:center;font:300 10px/1 Poppins,sans-serif;letter-spacing:.08em;color:rgba(58,35,24,.66)">{{ pr }}</span>
+</sc-for>
+</div>
+</div>
+<div style="height:112px"></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isBag }}" hint-placeholder-val="{{ false }}">
+<div style="padding:56px 22px 0">
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:20px">
+<div style="font:300 32px/1.05 'Cormorant Garamond',serif;color:#3A2318">Your <em style="font-style:italic;color:#8B5E3C">Bag.</em></div>
+<div style="font:300 10px/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(58,35,24,.5)">{{ bagCount }} items</div>
+</div>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{ bagItems }}" as="i" hint-placeholder-count="2">
+<div style="display:flex;gap:14px;padding:16px 0;border-top:1px solid rgba(139,94,60,.16)">
+<div onClick="{{ i.onOpen }}" style="width:72px;height:90px;flex:none;border-radius:11px;background:{{ i.swatch }};cursor:pointer"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+<div style="font:400 16px/1.2 'Cormorant Garamond',serif;color:#3A2318">{{ i.name }}</div>
+<div style="font:400 12px/1 Poppins,sans-serif;color:#8B5E3C;white-space:nowrap">{{ i.lineFmt }}</div>
+</div>
+<div style="font:300 10.5px/1 Poppins,sans-serif;color:rgba(58,35,24,.5)">{{ i.weight }} · {{ i.note }}</div>
+<div style="display:flex;align-items:center;gap:2px;align-self:flex-start;height:38px;padding:0 4px;border-radius:999px;border:1px solid rgba(139,94,60,.24)">
+<div onClick="{{ i.onDec }}" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;font:300 16px/1 'Cormorant Garamond',serif;color:#3A2318;cursor:pointer">–</div>
+<span style="min-width:16px;text-align:center;font:400 12px/1 Poppins,sans-serif">{{ i.qty }}</span>
+<div onClick="{{ i.onInc }}" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;font:300 16px/1 'Cormorant Garamond',serif;color:#3A2318;cursor:pointer">+</div>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div onClick="{{ nav.gift }}" style="margin-top:18px;padding:16px 18px;border-radius:14px;border:1px dashed rgba(139,94,60,.34);display:flex;justify-content:space-between;align-items:center;cursor:pointer">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font:400 11.5px/1 Poppins,sans-serif;letter-spacing:.06em;color:#3A2318">Send this as a gift</span>
+<span style="font:300 10.5px/1 Poppins,sans-serif;color:rgba(58,35,24,.5)">Ribbon, tasting card, handwritten note</span>
+</div>
+<span style="font:300 16px/1 'Cormorant Garamond',serif;color:#8B5E3C">→</span>
+</div>
+<div style="margin-top:22px;padding:18px;border-radius:16px;background:rgba(227,207,176,.34);display:flex;flex-direction:column;gap:11px">
+<div style="display:flex;justify-content:space-between;font:300 12px/1 Poppins,sans-serif;color:rgba(58,35,24,.7)"><span>Subtotal</span><span>{{ subtotalFmt }}</span></div>
+<div style="display:flex;justify-content:space-between;font:300 12px/1 Poppins,sans-serif;color:rgba(58,35,24,.7)"><span>Shipping</span><span>{{ shippingFmt }}</span></div>
+<div style="height:1px;background:rgba(139,94,60,.18)"></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:400 10px/1 Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#3A2318">Total</span><span style="font:400 17px/1 'Cormorant Garamond',serif;color:#3A2318">{{ totalFmt }}</span></div>
+</div>
+<div onClick="{{ nav.checkout }}" style="margin-top:16px;height:54px;border-radius:999px;background:#2B1810;color:#F4ECDE;display:flex;align-items:center;justify-content:center;font:500 10.5px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer">Checkout</div>
+<div style="padding-top:12px;font:300 10.5px/1.6 Poppins,sans-serif;color:rgba(58,35,24,.45);text-align:center">Free shipping over ₹999 · Dispatched Saturday</div>
+<div style="height:30px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCheckout }}" hint-placeholder-val="{{ false }}">
+<div style="padding:56px 22px 0">
+<div onClick="{{ nav.back }}" style="width:44px;height:44px;margin-left:-8px;display:flex;align-items:center;font:300 20px/1 'Cormorant Garamond',serif;color:#3A2318;cursor:pointer">←</div>
+<div style="font:300 30px/1.06 'Cormorant Garamond',serif;color:#3A2318;padding:6px 0 20px">Checkout</div>
+<div style="display:flex;gap:8px;padding-bottom:22px">
+<sc-for list="{{ coSteps }}" as="c" hint-placeholder-count="3">
+<div style="flex:1;display:flex;flex-direction:column;gap:7px"><div style="height:2px;background:{{ c.bg }}"></div><span style="font:300 9px/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:{{ c.fg }}">{{ c.label }}</span></div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="padding:17px 18px;border-radius:14px;border:1px solid rgba(139,94,60,.2);background:rgba(227,207,176,.2);display:flex;flex-direction:column;gap:7px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<span style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">Deliver to</span>
+<span style="font:300 10px/1 Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8B5E3C;cursor:pointer">Change</span>
+</div>
+<div style="font:400 13px/1.5 Poppins,sans-serif;color:#3A2318">Ashutosh A. · 98765 43210</div>
+<div style="font:300 12px/1.65 Poppins,sans-serif;color:rgba(58,35,24,.6)">14, Kasturba Marg, Dehradun, Uttarakhand 248001</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">Dispatch window</span>
+<div style="display:flex;gap:8px">
+<sc-for list="{{ slots }}" as="sl" hint-placeholder-count="2">
+<div onClick="{{ sl.onSelect }}" style="flex:1;padding:13px 12px;border-radius:12px;cursor:pointer;background:{{ sl.bg }};border:1px solid {{ sl.bd }};display:flex;flex-direction:column;gap:4px">
+<span style="font:400 11.5px/1 Poppins,sans-serif;color:{{ sl.fg }}">{{ sl.label }}</span>
+<span style="font:300 10px/1.4 Poppins,sans-serif;color:{{ sl.sub }}">{{ sl.detail }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="padding:16px 18px;border-radius:14px;background:rgba(227,207,176,.34);display:flex;flex-direction:column;gap:9px">
+<sc-for list="{{ bagItems }}" as="i" hint-placeholder-count="2">
+<div style="display:flex;justify-content:space-between;font:300 11.5px/1 Poppins,sans-serif;color:rgba(58,35,24,.68)"><span>{{ i.qty }} × {{ i.name }}</span><span>{{ i.lineFmt }}</span></div>
+</sc-for>
+<div style="height:1px;background:rgba(139,94,60,.18);margin:3px 0"></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:400 10px/1 Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#3A2318">Pay now</span><span style="font:400 17px/1 'Cormorant Garamond',serif;color:#3A2318">{{ totalFmt }}</span></div>
+</div>
+<div onClick="{{ openPay }}" style="height:54px;border-radius:999px;background:#2B1810;color:#F4ECDE;display:flex;align-items:center;justify-content:center;font:500 10.5px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer">Pay {{ totalFmt }}</div>
+<div style="font:300 10.5px/1.6 Poppins,sans-serif;color:rgba(58,35,24,.45);text-align:center">Payments handled by Razorpay. UPI, cards and netbanking.</div>
+</div>
+<div style="height:40px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTracking }}" hint-placeholder-val="{{ false }}">
+<div style="padding:56px 22px 0">
+<div onClick="{{ nav.orders }}" style="width:44px;height:44px;margin-left:-8px;display:flex;align-items:center;font:300 20px/1 'Cormorant Garamond',serif;color:#3A2318;cursor:pointer">←</div>
+<div style="display:flex;flex-direction:column;gap:9px;padding:6px 0 24px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#C2A15C">Order SB-2418 · Batch No. 14</div>
+<div style="font:300 32px/1.06 'Cormorant Garamond',serif;color:#3A2318">Being made <em style="font-style:italic;color:#8B5E3C">for you.</em></div>
+<div style="font:300 12.5px/1.7 Poppins,sans-serif;color:rgba(58,35,24,.68);text-wrap:pretty">Arriving Tue 11 Aug. We temper on Friday and hand it to the courier Saturday morning.</div>
+</div>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{ timeline }}" as="t" hint-placeholder-count="5">
+<div style="display:flex;gap:16px">
+<div style="width:12px;display:flex;flex-direction:column;align-items:center;flex:none">
+<div style="width:10px;height:10px;border-radius:999px;background:{{ t.dotBg }};border:1px solid {{ t.dotBd }};margin-top:4px"></div>
+<div style="flex:1;width:1px;background:{{ t.line }}"></div>
+</div>
+<div style="flex:1;padding-bottom:26px;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+<span style="font:400 13.5px/1.3 Poppins,sans-serif;color:{{ t.fg }}">{{ t.label }}</span>
+<span style="font:300 10px/1 Poppins,sans-serif;color:rgba(58,35,24,.42);white-space:nowrap">{{ t.when }}</span>
+</div>
+<span style="font:300 11.5px/1.6 Poppins,sans-serif;color:rgba(58,35,24,.55);text-wrap:pretty">{{ t.detail }}</span>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="padding:16px 18px;border-radius:14px;background:rgba(227,207,176,.34);display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font:300 10px/1 Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(58,35,24,.5)">Courier</span>
+<span style="font:400 12px/1 Poppins,sans-serif;color:#3A2318">Delhivery · 4128 9903 7712</span>
+</div>
+<span style="font:300 10px/1 Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8B5E3C">Copy</span>
+</div>
+<div onClick="{{ nav.faq }}" style="margin-top:12px;height:50px;border-radius:999px;border:1px solid rgba(139,94,60,.28);display:flex;align-items:center;justify-content:center;font:400 10px/1 Poppins,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#3A2318;cursor:pointer">Need help with this order</div>
+<div style="height:34px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOrders }}" hint-placeholder-val="{{ false }}">
+<div style="padding:56px 22px 0">
+<div style="font:300 32px/1.05 'Cormorant Garamond',serif;color:#3A2318;padding-bottom:20px">Your <em style="font-style:italic;color:#8B5E3C">orders.</em></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<sc-for list="{{ orders }}" as="o" hint-placeholder-count="3">
+<div style="border:1px solid rgba(139,94,60,.18);border-radius:16px;overflow:hidden">
+<div onClick="{{ o.onOpen }}" style="padding:16px 18px;display:flex;flex-direction:column;gap:11px;cursor:pointer">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<span style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">{{ o.id }}</span>
+<span style="height:24px;padding:0 10px;border-radius:999px;background:{{ o.statusBg }};color:{{ o.statusFg }};font:400 9px/24px Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase">{{ o.status }}</span>
+</div>
+<div style="display:flex;gap:10px;align-items:center">
+<sc-for list="{{ o.thumbs }}" as="th" hint-placeholder-count="2"><div style="width:38px;height:48px;border-radius:8px;background:{{ th.swatch }}"></div></sc-for>
+<div style="flex:1;display:flex;flex-direction:column;gap:3px">
+<span style="font:300 12px/1.4 Poppins,sans-serif;color:#3A2318">{{ o.items }}</span>
+<span style="font:300 10.5px/1 Poppins,sans-serif;color:rgba(58,35,24,.5)">{{ o.date }} · {{ o.total }}</span>
+</div>
+</div>
+</div>
+<div style="display:flex;border-top:1px solid rgba(139,94,60,.14)">
+<div onClick="{{ o.onReorder }}" style="flex:1;height:46px;display:flex;align-items:center;justify-content:center;font:400 9.5px/1 Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#3A2318;cursor:pointer">Reorder</div>
+<div style="width:1px;background:rgba(139,94,60,.14)"></div>
+<div onClick="{{ o.onSecondary }}" style="flex:1;height:46px;display:flex;align-items:center;justify-content:center;font:400 9.5px/1 Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:{{ o.secondaryFg }};cursor:pointer">{{ o.secondary }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="height:34px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+<div style="padding:56px 22px 0">
+<div onClick="{{ nav.back }}" style="width:44px;height:44px;margin-left:-8px;display:flex;align-items:center;font:300 20px/1 'Cormorant Garamond',serif;color:#3A2318;cursor:pointer">←</div>
+<div style="display:flex;flex-direction:column;gap:9px;padding:6px 0 22px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#C2A15C">Verified buyer · SB-2402</div>
+<div style="font:300 30px/1.06 'Cormorant Garamond',serif;color:#3A2318">Voice of the <em style="font-style:italic;color:#8B5E3C">Soul.</em></div>
+<div style="font:300 12px/1.7 Poppins,sans-serif;color:rgba(58,35,24,.65);text-wrap:pretty">Reviews open once an order is marked delivered, so the shop stays trustworthy.</div>
+</div>
+<div style="display:flex;gap:13px;align-items:center;padding:14px 16px;border-radius:14px;background:rgba(227,207,176,.3);margin-bottom:22px">
+<div style="width:44px;height:56px;border-radius:8px;background:repeating-linear-gradient(34deg,#2B1810 0 8px,#3F2417 8px 16px)"></div>
+<div style="display:flex;flex-direction:column;gap:3px"><span style="font:400 15px/1.2 'Cormorant Garamond',serif;color:#3A2318">Dark &amp; Bold</span><span style="font:300 10.5px/1 Poppins,sans-serif;color:rgba(58,35,24,.5)">Delivered 28 Jul</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:11px">
+<span style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">How was the bite?</span>
+<div style="display:flex;gap:6px">
+<sc-for list="{{ stars }}" as="st" hint-placeholder-count="5">
+<div onClick="{{ st.onSelect }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;font:300 26px/1 'Cormorant Garamond',serif;color:{{ st.fg }};cursor:pointer">{{ st.glyph }}</div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:11px">
+<span style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">What did you taste?</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ noteChips }}" as="n" hint-placeholder-count="6">
+<div onClick="{{ n.onSelect }}" style="height:36px;padding:0 14px;border-radius:999px;display:flex;align-items:center;cursor:pointer;background:{{ n.bg }};border:1px solid {{ n.bd }};color:{{ n.fg }};font:300 10.5px/1 Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase">{{ n.label }}</div>
+</sc-for>
+</div>
+</div>
+<div style="padding:15px 16px;border-radius:14px;border:1px solid rgba(139,94,60,.24);min-height:96px;background:rgba(227,207,176,.16)">
+<span style="font:300 12px/1.7 Poppins,sans-serif;color:rgba(58,35,24,.38)">Tell us where you were when you ate it…</span>
+</div>
+<div onClick="{{ submitReview }}" style="height:54px;border-radius:999px;background:#2B1810;color:#F4ECDE;display:flex;align-items:center;justify-content:center;font:500 10.5px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer">Post review</div>
+</div>
+<div style="height:40px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isInspiration }}" hint-placeholder-val="{{ false }}">
+<div style="padding:56px 22px 0">
+<div style="display:flex;flex-direction:column;gap:9px;padding-bottom:20px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#C2A15C">Inspiration</div>
+<div style="font:300 32px/1.05 'Cormorant Garamond',serif;color:#3A2318">Ways to <em style="font-style:italic;color:#8B5E3C">give it.</em></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<sc-for list="{{ inspiration }}" as="c" hint-placeholder-count="3">
+<div style="border-radius:18px;overflow:hidden;background:rgba(227,207,176,.28);border:1px solid rgba(139,94,60,.14)">
+<div style="height:{{ c.h }};background:{{ c.swatch }};display:flex;align-items:flex-end;padding:11px"><span style="font:400 7.5px/1.4 ui-monospace,Menlo,monospace;color:rgba(244,236,222,.8)">{{ c.ph }}</span></div>
+<div style="padding:17px 18px 19px;display:flex;flex-direction:column;gap:8px">
+<span style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">{{ c.tag }}</span>
+<span style="font:300 22px/1.14 'Cormorant Garamond',serif;color:#3A2318">{{ c.title }}</span>
+<span style="font:300 11.5px/1.7 Poppins,sans-serif;color:rgba(58,35,24,.62);text-wrap:pretty">{{ c.body }}</span>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="height:34px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isInsider }}" hint-placeholder-val="{{ false }}">
+<div style="min-height:100%;background:linear-gradient(178deg,#2B1810 0%,#3A2318 58%,#4A2C1C 100%);padding:56px 22px 0">
+<div style="display:flex;flex-direction:column;gap:10px;padding-bottom:24px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#C2A15C">The Inner Circle</div>
+<div style="font:300 34px/1.04 'Cormorant Garamond',serif;color:#F4ECDE">Stay close to<br><em style="font-style:italic;color:#E3CFB0">every new batch.</em></div>
+<div style="font:300 12.5px/1.75 Poppins,sans-serif;color:rgba(244,236,222,.6);text-wrap:pretty">Get first access to limited drops, gifting releases, and tasting notes.</div>
+</div>
+<div style="padding:20px 18px;border-radius:18px;background:rgba(244,236,222,.07);border:1px solid rgba(244,236,222,.14);display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<span style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">Next drop</span>
+<span style="font:300 10px/1 Poppins,sans-serif;letter-spacing:.1em;color:rgba(244,236,222,.5)">40 boxes only</span>
+</div>
+<div style="font:300 24px/1.15 'Cormorant Garamond',serif;color:#F4ECDE">Wild Honey &amp; <em style="font-style:italic;color:#E3CFB0">Pine Salt.</em></div>
+<div style="display:flex;gap:10px">
+<sc-for list="{{ countdown }}" as="c" hint-placeholder-count="3">
+<div style="flex:1;padding:12px 0;border-radius:12px;background:rgba(244,236,222,.06);display:flex;flex-direction:column;align-items:center;gap:5px">
+<span style="font:300 24px/1 'Cormorant Garamond',serif;color:#F4ECDE">{{ c.v }}</span>
+<span style="font:300 8.5px/1 Poppins,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,236,222,.45)">{{ c.unit }}</span>
+</div>
+</sc-for>
+</div>
+<div onClick="{{ toggleInsider }}" style="height:50px;border-radius:999px;background:{{ insiderBtnBg }};color:{{ insiderBtnFg }};display:flex;align-items:center;justify-content:center;font:500 10px/1 Poppins,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer">{{ insiderBtnLabel }}</div>
+</div>
+<div style="padding:24px 0 0;display:flex;flex-direction:column;gap:1px">
+<sc-for list="{{ perks }}" as="p" hint-placeholder-count="3">
+<div style="padding:16px 2px;border-top:1px solid rgba(244,236,222,.12);display:flex;flex-direction:column;gap:5px">
+<span style="font:400 12.5px/1 Poppins,sans-serif;color:#F4ECDE">{{ p.title }}</span>
+<span style="font:300 11.5px/1.65 Poppins,sans-serif;color:rgba(244,236,222,.52);text-wrap:pretty">{{ p.body }}</span>
+</div>
+</sc-for>
+</div>
+<div style="height:40px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isGift }}" hint-placeholder-val="{{ false }}">
+<div style="padding:56px 22px 0">
+<div onClick="{{ nav.back }}" style="width:44px;height:44px;margin-left:-8px;display:flex;align-items:center;font:300 20px/1 'Cormorant Garamond',serif;color:#3A2318;cursor:pointer">←</div>
+<div style="display:flex;flex-direction:column;gap:9px;padding:6px 0 22px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#C2A15C">Gift Ready</div>
+<div style="font:300 32px/1.05 'Cormorant Garamond',serif;color:#3A2318">Build the <em style="font-style:italic;color:#8B5E3C">box.</em></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:11px">
+<span style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">Box size</span>
+<div style="display:flex;gap:8px">
+<sc-for list="{{ giftSizes }}" as="g" hint-placeholder-count="3">
+<div onClick="{{ g.onSelect }}" style="flex:1;height:56px;border-radius:12px;cursor:pointer;background:{{ g.bg }};border:1px solid {{ g.bd }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
+<span style="font:300 19px/1 'Cormorant Garamond',serif;color:{{ g.fg }}">{{ g.n }}</span>
+<span style="font:300 8.5px/1 Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:{{ g.sub }}">bars</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<span style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">Choose the bars</span>
+<span style="font:300 10px/1 Poppins,sans-serif;color:{{ giftCountFg }}">{{ giftCountLabel }}</span>
+</div>
+<sc-for list="{{ giftRows }}" as="g" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:13px;padding:12px 0;border-top:1px solid rgba(139,94,60,.14)">
+<div style="width:42px;height:54px;border-radius:8px;background:{{ g.swatch }};flex:none"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:3px">
+<span style="font:400 14px/1.2 'Cormorant Garamond',serif;color:#3A2318">{{ g.name }}</span>
+<span style="font:300 10.5px/1 Poppins,sans-serif;color:rgba(58,35,24,.5)">{{ g.note }}</span>
+</div>
+<div style="display:flex;align-items:center;gap:2px;height:38px;padding:0 4px;border-radius:999px;border:1px solid rgba(139,94,60,.24)">
+<div onClick="{{ g.onDec }}" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;font:300 16px/1 'Cormorant Garamond',serif;color:#3A2318;cursor:pointer">–</div>
+<span style="min-width:16px;text-align:center;font:400 12px/1 Poppins,sans-serif">{{ g.qty }}</span>
+<div onClick="{{ g.onInc }}" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;font:300 16px/1 'Cormorant Garamond',serif;color:#3A2318;cursor:pointer">+</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:11px">
+<span style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">Handwritten note</span>
+<div style="padding:15px 16px;border-radius:14px;border:1px solid rgba(139,94,60,.24);background:rgba(227,207,176,.16)">
+<input placeholder="Happy birthday, Maa. Eat it slowly." style="width:100%;border:none;background:transparent;outline:none;font:300 13px/1.6 'Cormorant Garamond',serif;font-size:15px;color:#3A2318">
+</div>
+<span style="font:300 10.5px/1.6 Poppins,sans-serif;color:rgba(58,35,24,.45)">Written on a kraft card in ink, tucked under the ribbon.</span>
+</div>
+<div style="padding:17px 18px;border-radius:16px;background:rgba(227,207,176,.34);display:flex;justify-content:space-between;align-items:baseline">
+<span style="font:400 10px/1 Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#3A2318">Box total</span>
+<span style="font:400 18px/1 'Cormorant Garamond',serif;color:#3A2318">{{ giftTotalFmt }}</span>
+</div>
+<div onClick="{{ addGift }}" style="height:54px;border-radius:999px;background:#2B1810;color:#F4ECDE;display:flex;align-items:center;justify-content:center;font:500 10.5px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer">Add gift box to bag</div>
+</div>
+<div style="height:40px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+<div style="padding:56px 22px 0">
+<div style="display:flex;align-items:center;gap:15px;padding:6px 0 22px">
+<div style="width:62px;height:62px;border-radius:999px;background:#2B1810;display:flex;align-items:center;justify-content:center;font:300 22px/1 'Cormorant Garamond',serif;color:#F4ECDE">AA</div>
+<div style="display:flex;flex-direction:column;gap:5px">
+<span style="font:300 26px/1 'Cormorant Garamond',serif;color:#3A2318">Ashutosh A.</span>
+<span style="font:300 11px/1 Poppins,sans-serif;letter-spacing:.06em;color:rgba(58,35,24,.55)">+91 98765 43210</span>
+</div>
+</div>
+<div onClick="{{ nav.insider }}" style="padding:18px;border-radius:16px;background:#2B1810;display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-bottom:22px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">{{ insiderStatus }}</span>
+<span style="font:300 19px/1.15 'Cormorant Garamond',serif;color:#F4ECDE">{{ insiderStatusLine }}</span>
+</div>
+<span style="font:300 16px/1 'Cormorant Garamond',serif;color:#C2A15C">→</span>
+</div>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{ profileRows }}" as="r" hint-placeholder-count="5">
+<div onClick="{{ r.onGo }}" style="display:flex;justify-content:space-between;align-items:center;height:56px;border-top:1px solid rgba(139,94,60,.16);cursor:pointer">
+<span style="font:300 13px/1 Poppins,sans-serif;color:#3A2318">{{ r.label }}</span>
+<div style="display:flex;align-items:center;gap:10px">
+<span style="font:300 11px/1 Poppins,sans-serif;color:rgba(58,35,24,.42)">{{ r.meta }}</span>
+<span style="font:300 14px/1 'Cormorant Garamond',serif;color:rgba(58,35,24,.4)">→</span>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="padding:26px 0 0;display:flex;flex-direction:column;gap:6px;align-items:center">
+<span style="font:300 10.5px/1.6 Poppins,sans-serif;color:rgba(58,35,24,.42)">Made with ♥ in the Mountains.</span>
+<span style="font:300 10px/1 Poppins,sans-serif;color:rgba(58,35,24,.3)">© 2026 SoulfullBites · v1.0</span>
+</div>
+<div style="height:34px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isFaq }}" hint-placeholder-val="{{ false }}">
+<div style="padding:56px 22px 0">
+<div onClick="{{ nav.back }}" style="width:44px;height:44px;margin-left:-8px;display:flex;align-items:center;font:300 20px/1 'Cormorant Garamond',serif;color:#3A2318;cursor:pointer">←</div>
+<div style="display:flex;flex-direction:column;gap:9px;padding:6px 0 20px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#C2A15C">Support</div>
+<div style="font:300 32px/1.05 'Cormorant Garamond',serif;color:#3A2318">Ask us <em style="font-style:italic;color:#8B5E3C">anything.</em></div>
+</div>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+<div onClick="{{ f.onToggle }}" style="border-top:1px solid rgba(139,94,60,.16);padding:18px 0;cursor:pointer;display:flex;flex-direction:column;gap:9px">
+<div style="display:flex;justify-content:space-between;gap:14px;align-items:baseline">
+<span style="font:300 15px/1.4 'Cormorant Garamond',serif;font-size:16px;color:#3A2318">{{ f.q }}</span>
+<span style="font:300 15px/1 'Cormorant Garamond',serif;color:#8B5E3C">{{ f.mark }}</span>
+</div>
+<sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+<span style="font:300 12px/1.75 Poppins,sans-serif;color:rgba(58,35,24,.65);text-wrap:pretty">{{ f.a }}</span>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<div style="margin:24px 0 0;padding:20px 18px;border-radius:16px;background:rgba(227,207,176,.34);display:flex;flex-direction:column;gap:9px">
+<span style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">Still stuck</span>
+<span style="font:300 20px/1.2 'Cormorant Garamond',serif;color:#3A2318">Message us on Instagram.</span>
+<span style="font:300 11.5px/1.65 Poppins,sans-serif;color:rgba(58,35,24,.6)">@soulfulbitesofficial · we reply within a day</span>
+</div>
+<div style="height:40px"></div>
+</div>
+</sc-if>
+
+</div>
+
+<sc-if value="{{ isProduct }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 22px 30px;background:linear-gradient(180deg,rgba(244,236,222,0),#F4ECDE 34%);display:flex;gap:12px;align-items:center;z-index:40">
+<div style="display:flex;align-items:center;gap:2px;height:52px;padding:0 6px;border-radius:999px;border:1px solid rgba(139,94,60,.26)">
+<div onClick="{{ qtyDec }}" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;font:300 18px/1 'Cormorant Garamond',serif;color:#3A2318;cursor:pointer">–</div>
+<span style="min-width:18px;text-align:center;font:400 13px/1 Poppins,sans-serif;color:#3A2318">{{ qty }}</span>
+<div onClick="{{ qtyInc }}" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;font:300 18px/1 'Cormorant Garamond',serif;color:#3A2318;cursor:pointer">+</div>
+</div>
+<div onClick="{{ addToBag }}" style="flex:1;height:52px;border-radius:999px;background:#2B1810;color:#F4ECDE;display:flex;align-items:center;justify-content:center;font:500 10px/1 Poppins,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer">Add to Bag · {{ current.priceFmt }}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showTabs }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:flex-start;padding:10px 12px 30px;background:#F4ECDE;border-top:1px solid rgba(139,94,60,.16);z-index:50">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+<div onClick="{{ t.onSelect }}" style="flex:1;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer">
+<div style="width:4px;height:4px;border-radius:999px;background:{{ t.dot }}"></div>
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:{{ t.fg }}">{{ t.label }}</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ paySheet }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:rgba(43,24,16,.42);display:flex;align-items:flex-end;z-index:95">
+<div style="width:100%;background:#F4ECDE;border-radius:24px 24px 0 0;padding:22px 22px 34px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<span style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C">Razorpay Secure</span>
+<div onClick="{{ closePay }}" style="width:44px;height:44px;margin:-14px -14px -14px 0;display:flex;align-items:center;justify-content:center;font:300 17px/1 Poppins,sans-serif;color:rgba(58,35,24,.5);cursor:pointer">✕</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<span style="font:300 24px/1 'Cormorant Garamond',serif;color:#3A2318">{{ totalFmt }}</span>
+<span style="font:300 10.5px/1 Poppins,sans-serif;color:rgba(58,35,24,.5)">Order SB-2418</span>
+</div>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{ payMethods }}" as="m" hint-placeholder-count="3">
+<div onClick="{{ m.onSelect }}" style="display:flex;align-items:center;gap:13px;height:58px;border-top:1px solid rgba(139,94,60,.16);cursor:pointer">
+<div style="width:9px;height:9px;border-radius:999px;border:1px solid {{ m.dotBd }};background:{{ m.dotBg }}"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:3px">
+<span style="font:300 13px/1 Poppins,sans-serif;color:#3A2318">{{ m.label }}</span>
+<span style="font:300 10.5px/1 Poppins,sans-serif;color:rgba(58,35,24,.45)">{{ m.detail }}</span>
+</div>
+</div>
+</sc-for>
+</div>
+<div onClick="{{ confirmPay }}" style="height:54px;border-radius:999px;background:#2B1810;color:#F4ECDE;display:flex;align-items:center;justify-content:center;font:500 10.5px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer">Pay {{ totalFmt }}</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:22px;right:22px;bottom:104px;padding:15px 18px;border-radius:14px;background:#2B1810;display:flex;justify-content:space-between;align-items:center;z-index:90">
+<span style="font:300 11.5px/1 Poppins,sans-serif;letter-spacing:.04em;color:rgba(244,236,222,.86)">{{ toast }}</span>
+<span onClick="{{ nav.bag }}" style="font:400 9.5px/1 Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C2A15C;cursor:pointer">View bag</span>
+</div>
+</sc-if>
+
+</div>
+</x-import>
+<div style="width:196px;display:flex;flex-direction:column;gap:8px;padding-top:4px">
+<div style="font:400 9px/1 Poppins,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C2A15C;padding-bottom:4px">Jump to a screen</div>
+<sc-for list="{{ screenIndex }}" as="s" hint-placeholder-count="16">
+<div onClick="{{ s.onGo }}" style="display:flex;justify-content:space-between;align-items:center;height:30px;padding:0 11px;border-radius:8px;cursor:pointer;background:{{ s.bg }};font:300 11px/1 Poppins,sans-serif;color:{{ s.fg }}"><span>{{ s.label }}</span><span style="font:400 8.5px/1 ui-monospace,Menlo,monospace;opacity:.5">{{ s.n }}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<sc-for list="{{ demos }}" as="d" hint-placeholder-count="3">
+<div class="dv-opt" id="{{ d.anchor }}">
+<div class="dv-olabel"><a class="dv-oid" href="#{{ d.anchor }}">{{ d.anchor }}</a>{{ d.name }} reveal · tap the card</div>
+<div style="display:flex;flex-direction:column;gap:12px;width:262px">
+<div onClick="{{ d.onTap }}" style="position:relative;width:262px;height:436px;border-radius:20px;overflow:hidden;background:#F4ECDE;border:1px solid rgba(139,94,60,.18);cursor:pointer">
+<div style="{{ d.detailStyle }}">
+<div style="height:206px;background:repeating-linear-gradient(34deg,#2B1810 0 8px,#3F2417 8px 16px);flex:none"></div>
+<div style="padding:18px 18px 0;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:300 26px/1 'Cormorant Garamond',serif;color:#3A2318">Dark &amp; Bold</span><span style="font:400 13px/1 Poppins,sans-serif;color:#8B5E3C">₹450</span></div>
+<div style="display:flex;flex-direction:column;gap:9px">
+<div style="display:flex;flex-direction:column;gap:5px"><span style="font:300 9.5px/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(58,35,24,.55)">Cacao 75%</span><div style="height:3px;border-radius:3px;background:rgba(139,94,60,.18)"><div style="height:3px;width:75%;border-radius:3px;background:linear-gradient(90deg,#C2A15C,#3A2318)"></div></div></div>
+<div style="display:flex;flex-direction:column;gap:5px"><span style="font:300 9.5px/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(58,35,24,.55)">Roast deep</span><div style="height:3px;border-radius:3px;background:rgba(139,94,60,.18)"><div style="height:3px;width:82%;border-radius:3px;background:linear-gradient(90deg,#C2A15C,#3A2318)"></div></div></div>
+</div>
+</div>
+</div>
+<div style="{{ d.baseStyle }}">
+<div style="position:absolute;inset:0;background:repeating-linear-gradient(34deg,#2B1810 0 8px,#3F2417 8px 16px)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:16px 18px 20px;background:linear-gradient(180deg,rgba(43,24,16,0),rgba(43,24,16,.86))">
+<div style="font:300 24px/1.1 'Cormorant Garamond',serif;color:#F4ECDE">Dark &amp; Bold</div>
+<div style="font:300 10.5px/1.6 Poppins,sans-serif;color:rgba(244,236,222,.6)">65g bar · ₹450</div>
+</div>
+</div>
+<div style="{{ d.rightStyle }}">
+<div style="position:absolute;inset:0;background:repeating-linear-gradient(34deg,#2B1810 0 8px,#3F2417 8px 16px)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:16px 18px 20px;background:linear-gradient(180deg,rgba(43,24,16,0),rgba(43,24,16,.86))">
+<div style="font:300 24px/1.1 'Cormorant Garamond',serif;color:#F4ECDE">Dark &amp; Bold</div>
+<div style="font:300 10.5px/1.6 Poppins,sans-serif;color:rgba(244,236,222,.6)">65g bar · ₹450</div>
+</div>
+</div>
+<div style="{{ d.veilStyle }}"></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:7px">
+<div style="font:400 8.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#8B5E3C">{{ d.timing }}</div>
+<div style="font:300 11.5px/1.65 Poppins,sans-serif;color:rgba(58,35,24,.6);text-wrap:pretty">{{ d.desc }}</div>
+<div style="font:300 10px/1 Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(58,35,24,.38)">{{ d.state }}</div>
+</div>
+</div>
+</div>
+</sc-for>
+
+</div>
+<p class="dv-next">Try next: "paste real prices into <a class="dv-oid" href="#1a">1a</a>" · "make the home screen a single full-bleed batch story" · "I want <a class="dv-oid" href="#1c">1c</a>'s snap on every card tap"</p>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;motionStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;melt&quot;,&quot;snap&quot;,&quot;pour&quot;],&quot;default&quot;:&quot;melt&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;insiderFirst&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;options&quot;:[&quot;#C2A15C&quot;,&quot;#8B5E3C&quot;,&quot;#B4665F&quot;],&quot;default&quot;:&quot;#C2A15C&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;}}">
+class Component extends DCLogic {
+  state = {
+    screen: 'splash', stack: [], tab: 'home', bag: { p1: 1 }, filter: 'All',
+    qty: 1, reveal: false, toast: '', paySheet: false, trackStep: 2, stars: 0,
+    picked: [], faq: null, onb: 0, giftSize: 6, giftPick: { p1: 2, p2: 2, p3: 2 },
+    insider: false, current: 'p1', demo: {}
+  };
+
+  PRODUCTS = [
+    { id: 'p1', name: 'Dark & Bold', line: '01 · The Flavours', note: '75% single-origin cacao', weight: '65g bar', price: 450, badge: 'Batch No. 14',
+      swatch: 'repeating-linear-gradient(34deg,#2B1810 0 8px,#3F2417 8px 16px)', ph: 'dark bar / 4:5', melt: 'Slow, coating',
+      desc: '75% single-origin cacao. Intense, earthy, and unapologetically deep. Stone-ground for 72 hours so the soil comes through.',
+      profile: [{ label: 'Cacao', val: '75%', pct: '75%' }, { label: 'Roast', val: 'Deep', pct: '82%' }, { label: 'Sweetness', val: 'Low', pct: '22%' }, { label: 'Acidity', val: 'Bright', pct: '58%' }],
+      notes: ['Cocoa nib', 'Dried fig', 'Wet stone'], ingredients: 'Organic cacao, unrefined cane sugar, cacao butter. Nothing else.' },
+    { id: 'p2', name: 'Milk & Velvet', line: '02 · The Flavours', note: 'Slow-roasted milk', weight: '65g bar', price: 420, badge: 'Batch No. 14',
+      swatch: 'repeating-linear-gradient(34deg,#8B5E3C 0 8px,#A0714B 8px 16px)', ph: 'milk bar / 4:5', melt: 'Silky, quick',
+      desc: 'Creamy, slow-roasted milk chocolate with caramelised notes and a silky finish. High-altitude cream, cultured for two days.',
+      profile: [{ label: 'Cacao', val: '42%', pct: '42%' }, { label: 'Roast', val: 'Medium', pct: '54%' }, { label: 'Sweetness', val: 'Round', pct: '66%' }, { label: 'Creaminess', val: 'High', pct: '88%' }],
+      notes: ['Caramel', 'Malt', 'Mountain cream'], ingredients: 'Organic cacao, high-altitude milk, unrefined cane sugar, cacao butter.' },
+    { id: 'p3', name: 'White & Rose', line: '03 · The Flavours', note: 'Rose petal & sea salt', weight: '65g bar', price: 480, badge: '40 made',
+      swatch: 'repeating-linear-gradient(34deg,#E3CFB0 0 8px,#D8BE99 8px 16px)', ph: 'white bar / 4:5', melt: 'Cool, brief',
+      desc: 'Delicate white chocolate kissed with dry rose petals and a touch of sea salt. Petals dried in the kitchen window.',
+      profile: [{ label: 'Cacao butter', val: '38%', pct: '38%' }, { label: 'Florality', val: 'High', pct: '84%' }, { label: 'Sweetness', val: 'Full', pct: '76%' }, { label: 'Salt', val: 'A touch', pct: '30%' }],
+      notes: ['Rose', 'Vanilla bean', 'Sea salt'], ingredients: 'Cacao butter, high-altitude milk, cane sugar, dried rose, sea salt.' },
+    { id: 'p4', name: 'The Trio', line: 'Gift Ready', note: 'All three bars, boxed', weight: 'Box of 3', price: 1250, badge: 'Gift ready',
+      swatch: 'repeating-linear-gradient(34deg,#4A2C1C 0 8px,#63402A 8px 16px)', ph: 'trio box / 4:5', melt: 'Three ways',
+      desc: 'One of each bar in a ribboned box, with tasting notes tucked inside the lid. Packed to feel present-worthy.',
+      profile: [{ label: 'Bars', val: '3', pct: '60%' }, { label: 'Range', val: 'Full', pct: '100%' }, { label: 'Gifting', val: 'Ready', pct: '92%' }],
+      notes: ['Ribboned', 'Tasting card', 'Hand-packed'], ingredients: 'Dark & Bold, Milk & Velvet, White & Rose. Kraft box, cotton ribbon.' },
+    { id: 'p5', name: 'Nib Truffles', line: 'The Craft', note: 'Cacao nib, box of 9', weight: 'Box of 9', price: 690, badge: 'Fresh weekly',
+      swatch: 'repeating-linear-gradient(34deg,#3A2318 0 8px,#4F3020 8px 16px)', ph: 'truffles / 4:5', melt: 'Instant',
+      desc: 'Hand-rolled ganache truffles dusted in crushed cacao nib. Made Thursday, best within five days.',
+      profile: [{ label: 'Cacao', val: '68%', pct: '68%' }, { label: 'Texture', val: 'Soft', pct: '90%' }, { label: 'Sweetness', val: 'Low', pct: '28%' }],
+      notes: ['Ganache', 'Crushed nib', 'Cream'], ingredients: 'Organic cacao, high-altitude cream, cane sugar, cacao nib.' }
+  ];
+
+  SCREENS = [
+    ['splash', 'Splash'], ['onboard', 'Onboarding'], ['otp', 'Phone + OTP'], ['home', 'Home'],
+    ['shop', 'Shop'], ['product', 'Product'], ['bag', 'Bag'], ['checkout', 'Checkout'],
+    ['tracking', 'Tracking'], ['orders', 'Orders'], ['review', 'Review'], ['inspiration', 'Inspiration'],
+    ['insider', 'Insider drops'], ['gift', 'Gift builder'], ['profile', 'Profile'], ['faq', 'FAQ']
+  ];
+
+  componentDidMount() {
+    this.timer = setTimeout(() => { if (this.state.screen === 'splash') this.setState({ screen: 'onboard' }); }, 2300);
+  }
+  componentWillUnmount() { clearTimeout(this.timer); clearTimeout(this.rv); clearTimeout(this.tt); }
+
+  go = (screen) => {
+    const tabFor = { home: 'home', shop: 'shop', insider: 'insider', bag: 'bag', profile: 'you' };
+    this.setState(s => ({
+      screen, stack: [...s.stack, s.screen].slice(-12),
+      tab: tabFor[screen] || s.tab, paySheet: false
+    }));
+  };
+  back = () => this.setState(s => ({ screen: s.stack.length ? s.stack[s.stack.length - 1] : 'home', stack: s.stack.slice(0, -1) }));
+
+  openProduct = (id) => {
+    clearTimeout(this.rv);
+    this.setState(s => ({ current: id, qty: 1, reveal: true, screen: 'product', stack: [...s.stack, s.screen].slice(-12) }));
+    this.rv = setTimeout(() => this.setState({ reveal: false }), 40);
+  };
+
+  playDemo = (id) => {
+    clearTimeout(this.pd1); clearTimeout(this.pd2);
+    const open = !!this.state.demo[id];
+    if (id === 'pour' && !open) {
+      this.setState({ pourVeil: 1 });
+      this.pd1 = setTimeout(() => this.setState(st => ({ demo: { ...st.demo, pour: true }, pourVeil: 2 })), 440);
+      this.pd2 = setTimeout(() => this.setState({ pourVeil: 0 }), 1000);
+      return;
+    }
+    this.setState(st => ({ demo: { ...st.demo, [id]: !open }, pourVeil: 0 }));
+  };
+
+  flash = (msg) => { clearTimeout(this.tt); this.setState({ toast: msg }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2600); };
+
+  add = (id, n) => {
+    this.setState(s => ({ bag: { ...s.bag, [id]: (s.bag[id] || 0) + (n || 1) } }));
+    const p = this.PRODUCTS.find(x => x.id === id);
+    this.flash(p.name + ' added to your bag');
+  };
+  bump = (id, d) => this.setState(s => {
+    const q = (s.bag[id] || 0) + d, bag = { ...s.bag };
+    if (q <= 0) delete bag[id]; else bag[id] = q;
+    return { bag };
+  });
+
+  money = (n) => '\u20B9' + n.toLocaleString('en-IN');
+
+  renderVals() {
+    const s = this.state, P = this.PRODUCTS;
+    const cur = P.find(p => p.id === s.current) || P[0];
+    const bagItems = Object.keys(s.bag).map(id => {
+      const p = P.find(x => x.id === id);
+      return { ...p, qty: s.bag[id], lineFmt: this.money(p.price * s.bag[id]),
+        onInc: () => this.bump(id, 1), onDec: () => this.bump(id, -1) };
+    });
+    const subtotal = bagItems.reduce((t, i) => t + i.price * i.qty, 0);
+    const shipping = subtotal > 0 && subtotal < 999 ? 79 : 0;
+
+    const nav = {};
+    this.SCREENS.forEach(([k]) => { nav[k] = () => this.go(k); });
+    nav.back = this.back;
+
+    const withHandlers = (arr) => arr.map(p => ({
+      ...p, priceFmt: this.money(p.price),
+      onOpen: () => this.openProduct(p.id),
+      onAdd: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.add(p.id, 1); }
+    }));
+
+    const cats = { All: P, Dark: [P[0]], Milk: [P[1]], White: [P[2]], Boxes: [P[3], P[4]] };
+    const filters = ['All', 'Dark', 'Milk', 'White', 'Boxes'].map(f => ({
+      label: f, onSelect: () => this.setState({ filter: f }),
+      bg: s.filter === f ? '#2B1810' : 'transparent',
+      fg: s.filter === f ? '#F4ECDE' : 'rgba(58,35,24,.62)',
+      bd: s.filter === f ? '#2B1810' : 'rgba(139,94,60,.26)'
+    }));
+
+    const tabDefs = [['home', 'Home', 'home'], ['shop', 'Shop', 'shop'], ['insider', 'Insider', 'insider'], ['bag', 'Bag', 'bag'], ['you', 'You', 'profile']];
+    const tabs = tabDefs.map(([k, label, target]) => ({
+      label: k === 'bag' && bagItems.length ? label + ' (' + bagItems.length + ')' : label,
+      onSelect: () => this.go(target),
+      dot: s.tab === k ? '#C2A15C' : 'transparent',
+      fg: s.tab === k ? '#2B1810' : 'rgba(58,35,24,.42)'
+    }));
+
+    const onbSteps = [
+      { eyebrow: 'The Origin', title: 'Carved by', titleItalic: 'Mountain Air.', cta: 'Continue',
+        body: 'We believe chocolate should be more than a confection. It is an alchemy of high-altitude cream, wild botanicals, and unrefined cacao.' },
+      { eyebrow: '04. The Flavours', title: 'Three ways to', titleItalic: 'feel something.', cta: 'Continue',
+        body: 'Dark and bold. Milk and velvet. White and rose. Each one stone-ground for 72 hours and hand-tempered in batches of forty.' },
+      { eyebrow: 'The Inner Circle', title: 'Stay close to', titleItalic: 'every new batch.', cta: 'Get the batch text',
+        body: 'One message a week when the batch is cut, plus first access to limited drops. No newsletters, no noise.' }
+    ];
+    const onbCur = onbSteps[s.onb];
+    const onb = { ...onbCur, next: () => s.onb < 2 ? this.setState({ onb: s.onb + 1 }) : this.go('otp') };
+
+    const motion = this.props.motionStyle || 'melt';
+    let revealStyle = 'transition:transform .58s cubic-bezier(.2,.85,.2,1),opacity .42s ease,filter .58s ease;';
+    if (s.reveal) {
+      if (motion === 'snap') revealStyle += 'transform:translateY(26px) scaleX(.94);opacity:0;';
+      else if (motion === 'pour') revealStyle += 'transform:translateY(-42px);opacity:.1;filter:saturate(.4);';
+      else revealStyle += 'transform:scale(1.04);opacity:0;filter:blur(14px);';
+    } else revealStyle += 'transform:none;opacity:1;filter:none;';
+
+    const screenIndex = this.SCREENS.map(([k, label], i) => ({
+      label, n: String(i + 1).padStart(2, '0'), onGo: () => this.go(k),
+      bg: s.screen === k ? 'rgba(139,94,60,.18)' : 'transparent',
+      fg: s.screen === k ? '#2B1810' : 'rgba(58,35,24,.6)'
+    }));
+
+    const coActive = s.paySheet ? 2 : 1;
+    const coSteps = ['Address', 'Window', 'Payment'].map((label, i) => ({
+      label, bg: i <= coActive ? '#8B5E3C' : 'rgba(139,94,60,.22)',
+      fg: i <= coActive ? '#3A2318' : 'rgba(58,35,24,.4)'
+    }));
+
+    const slotSel = s.slot || 0;
+    const slots = [
+      { label: 'This Saturday', detail: 'Batch No. 14 · 8 Aug' },
+      { label: 'Next Saturday', detail: 'Batch No. 15 · 15 Aug' }
+    ].map((sl, i) => ({
+      ...sl, onSelect: () => this.setState({ slot: i }),
+      bg: slotSel === i ? 'rgba(139,94,60,.16)' : 'transparent',
+      bd: slotSel === i ? '#8B5E3C' : 'rgba(139,94,60,.24)',
+      fg: '#3A2318', sub: 'rgba(58,35,24,.55)'
+    }));
+
+    const tlDefs = [
+      ['Order confirmed', '6 Aug', 'Payment received through Razorpay.'],
+      ['In the batch', '7 Aug', 'Your bars are stone-grinding with Batch No. 14.'],
+      ['Hand-tempered and packed', 'Fri 8 Aug', 'Tempered for the snap, wrapped, ribboned.'],
+      ['Dispatched', 'Sat 9 Aug', 'Handed to the courier from the mountain kitchen.'],
+      ['Delivered', 'Tue 11 Aug', 'Best eaten within two weeks of arrival.']
+    ];
+    const timeline = tlDefs.map(([label, when, detail], i) => {
+      const done = i < s.trackStep, now = i === s.trackStep;
+      return { label, when, detail,
+        dotBg: done ? '#2B1810' : now ? '#C2A15C' : 'transparent',
+        dotBd: done || now ? 'transparent' : 'rgba(139,94,60,.4)',
+        line: i === tlDefs.length - 1 ? 'transparent' : done ? '#8B5E3C' : 'rgba(139,94,60,.2)',
+        fg: done || now ? '#3A2318' : 'rgba(58,35,24,.45)' };
+    });
+
+    const ordDefs = [
+      { id: 'SB-2418', status: 'In batch', items: 'Dark & Bold ×2 · The Trio', date: '6 Aug 2026', total: '₹2,150', ids: ['p1', 'p4'], secondary: 'Track', to: 'tracking' },
+      { id: 'SB-2402', status: 'Delivered', items: 'Nib Truffles · White & Rose', date: '24 Jul 2026', total: '₹1,170', ids: ['p5', 'p3'], secondary: 'Leave a review', to: 'review' },
+      { id: 'SB-2371', status: 'Delivered', items: 'Milk & Velvet ×3', date: '2 Jul 2026', total: '₹1,260', ids: ['p2'], secondary: 'Reviewed', to: null }
+    ];
+    const orders = ordDefs.map(o => ({
+      ...o, thumbs: o.ids.map(id => ({ swatch: P.find(p => p.id === id).swatch })),
+      statusBg: o.status === 'Delivered' ? 'rgba(139,94,60,.12)' : 'rgba(194,161,92,.24)',
+      statusFg: o.status === 'Delivered' ? 'rgba(58,35,24,.6)' : '#8B5E3C',
+      secondaryFg: o.to ? '#8B5E3C' : 'rgba(58,35,24,.32)',
+      onOpen: () => this.go(o.status === 'Delivered' ? 'orders' : 'tracking'),
+      onSecondary: () => o.to && this.go(o.to),
+      onReorder: () => { o.ids.forEach(id => this.add(id, 1)); this.flash('Added ' + o.ids.length + ' items from ' + o.id); }
+    }));
+
+    const stars = [1, 2, 3, 4, 5].map(n => ({
+      glyph: n <= s.stars ? '★' : '☆', fg: n <= s.stars ? '#C2A15C' : 'rgba(139,94,60,.35)',
+      onSelect: () => this.setState({ stars: n })
+    }));
+    const noteChips = ['Earthy', 'Fruity', 'Smooth', 'Intense', 'Floral', 'Salted'].map(label => {
+      const on = s.picked.indexOf(label) >= 0;
+      return { label, bg: on ? '#2B1810' : 'transparent', bd: on ? '#2B1810' : 'rgba(139,94,60,.26)',
+        fg: on ? '#F4ECDE' : 'rgba(58,35,24,.62)',
+        onSelect: () => this.setState({ picked: on ? s.picked.filter(x => x !== label) : [...s.picked, label] }) };
+    });
+
+    const inspiration = [
+      { tag: 'Gifting', h: '158px', ph: 'gift box / 16:9', swatch: 'repeating-linear-gradient(126deg,rgba(74,44,28,.7) 0 9px,rgba(74,44,28,.45) 9px 18px)',
+        title: 'Boxes that arrive present-worthy.', body: 'Each order is packed for birthdays, thank-yous, and client gifting. Ribbon, tasting card, kraft sleeve.' },
+      { tag: 'Events', h: '130px', ph: 'dessert table / 16:9', swatch: 'repeating-linear-gradient(126deg,rgba(139,94,60,.55) 0 9px,rgba(139,94,60,.3) 9px 18px)',
+        title: 'Dessert tables, done in cacao.', body: 'Truffle towers and bar shards for small weddings and studio launches. Tell us the headcount and the date.' },
+      { tag: 'Pairing', h: '130px', ph: 'coffee + bar / 16:9', swatch: 'repeating-linear-gradient(126deg,rgba(43,24,16,.6) 0 9px,rgba(43,24,16,.36) 9px 18px)',
+        title: 'What to drink with the dark bar.', body: 'Black coffee, mountain honey tea, or nothing at all. The 75% needs very little company.' }
+    ];
+
+    const perks = [
+      { title: 'First access', body: 'Drops open to the circle 24 hours early. Most sell out inside that day.' },
+      { title: 'One text a week', body: 'Sent when the batch is cut. Tasting notes, nothing else.' },
+      { title: 'Gifting releases', body: 'Seasonal boxes we make once and never repeat.' }
+    ];
+
+    const giftSizes = [3, 6, 9].map(n => ({
+      n, onSelect: () => this.setState({ giftSize: n }),
+      bg: s.giftSize === n ? 'rgba(139,94,60,.16)' : 'transparent',
+      bd: s.giftSize === n ? '#8B5E3C' : 'rgba(139,94,60,.24)',
+      fg: '#3A2318', sub: 'rgba(58,35,24,.5)'
+    }));
+    const giftRows = P.slice(0, 3).map(p => ({
+      ...p, qty: s.giftPick[p.id] || 0,
+      onInc: () => this.setState({ giftPick: { ...s.giftPick, [p.id]: (s.giftPick[p.id] || 0) + 1 } }),
+      onDec: () => this.setState({ giftPick: { ...s.giftPick, [p.id]: Math.max(0, (s.giftPick[p.id] || 0) - 1) } })
+    }));
+    const giftCount = giftRows.reduce((t, g) => t + g.qty, 0);
+    const giftTotal = giftRows.reduce((t, g) => t + g.qty * g.price, 0) + 140;
+
+    const profileRows = [
+      { label: 'Orders', meta: '3', onGo: () => this.go('orders') },
+      { label: 'Addresses', meta: '2', onGo: () => this.go('profile') },
+      { label: 'Your reviews', meta: '1', onGo: () => this.go('review') },
+      { label: 'Gift builder', meta: '', onGo: () => this.go('gift') },
+      { label: 'FAQ and support', meta: '', onGo: () => this.go('faq') },
+      { label: 'Instagram', meta: '@soulfulbitesofficial', onGo: () => this.go('profile') }
+    ];
+
+    const faqDefs = [
+      ['How fresh is the chocolate?', 'Every batch is made weekly in limited quantities. Your bars leave the kitchen within 48 hours of tempering.'],
+      ['How do you ship in Indian summer?', 'Insulated liners and ice packs between April and September, dispatched only on Saturdays so nothing sits in a warehouse over a weekend.'],
+      ['Is anything artificial?', 'No artificial flavours, colours or preservatives. Organic cacao, unrefined sugar, high-altitude milk, botanicals.'],
+      ['When can I leave a review?', 'Reviews unlock once your order is marked delivered, so every review on the shop comes from a verified buyer.'],
+      ['Can I order for an event?', 'Yes. Message us on Instagram with the date and headcount and we will plan the batch around it.']
+    ];
+    const faqs = faqDefs.map(([q, a], i) => ({
+      q, a, open: s.faq === i, mark: s.faq === i ? '–' : '+',
+      onToggle: () => this.setState({ faq: s.faq === i ? null : i })
+    }));
+
+    const paySel = s.pay || 0;
+    const payMethods = [
+      { label: 'UPI', detail: 'GPay, PhonePe, Paytm' },
+      { label: 'Card', detail: 'Visa, Mastercard, RuPay' },
+      { label: 'Netbanking', detail: 'All major Indian banks' }
+    ].map((m, i) => ({ ...m, onSelect: () => this.setState({ pay: i }),
+      dotBg: paySel === i ? '#2B1810' : 'transparent', dotBd: paySel === i ? '#2B1810' : 'rgba(139,94,60,.45)' }));
+
+    const demoDefs = [
+      { id: 'melt', name: 'Melt', desc: 'The card softens and blooms open. Blur plus a 4% scale — the whole surface behaves like tempered chocolate going warm.', timing: '580ms · cubic-bezier(.2,.85,.2,1)' },
+      { id: 'snap', name: 'Snap', desc: 'The bar breaks. Two halves separate and rotate away, detail underneath. Fastest of the three, and the most product-literal.', timing: '380ms · cubic-bezier(.3,1.4,.4,1)' },
+      { id: 'pour', name: 'Pour', desc: 'A cocoa veil pours down, covers, then drains off the bottom carrying the old screen with it. Heaviest — best used once, on checkout success.', timing: '420 + 480ms · ease-in-out' }
+    ];
+    const demos = demoDefs.map((d, di) => {
+      d = { ...d, anchor: '1' + 'bcd'[di] };
+      const open = !!s.demo[d.id], veil = s.pourVeil || 0;
+      let base = 'position:absolute;inset:0;transform-origin:50% 50%;';
+      let right = 'position:absolute;inset:0;opacity:0;';
+      let detail = 'position:absolute;inset:0;display:flex;flex-direction:column;';
+      let vs = 'position:absolute;left:0;right:0;height:130%;background:linear-gradient(180deg,#2B1810,#4A2C1C);pointer-events:none;';
+      if (d.id === 'melt') {
+        base += 'transition:opacity .5s ease,transform .58s cubic-bezier(.2,.85,.2,1),filter .58s ease;' +
+          (open ? 'opacity:0;transform:scale(1.06);filter:blur(16px);' : 'opacity:1;transform:none;filter:none;');
+        detail += 'transition:opacity .5s ease .06s,transform .58s cubic-bezier(.2,.85,.2,1),filter .5s ease;' +
+          (open ? 'opacity:1;transform:none;filter:none;' : 'opacity:0;transform:scale(.97);filter:blur(10px);');
+        vs += 'top:-130%;opacity:0;';
+      } else if (d.id === 'snap') {
+        const t = 'transition:transform .38s cubic-bezier(.3,1.4,.4,1),opacity .3s ease .08s;';
+        base += 'clip-path:inset(0 50% 0 0);' + t + (open ? 'transform:translateX(-64%) rotate(-7deg);opacity:0;' : 'transform:none;opacity:1;');
+        right = 'position:absolute;inset:0;clip-path:inset(0 0 0 50%);' + t + (open ? 'transform:translateX(64%) rotate(7deg);opacity:0;' : 'transform:none;opacity:1;');
+        detail += 'transition:opacity .3s ease .1s,transform .42s cubic-bezier(.3,1.3,.4,1);' + (open ? 'opacity:1;transform:none;' : 'opacity:0;transform:scale(.98);');
+        vs += 'top:-130%;opacity:0;';
+      } else {
+        base += 'transition:opacity .2s ease;' + (open ? 'opacity:0;' : 'opacity:1;');
+        detail += 'transition:opacity .2s ease;' + (open ? 'opacity:1;' : 'opacity:0;');
+        vs += 'transition:top .46s ease-in-out;' + (veil === 1 ? 'top:-15%;' : veil === 2 ? 'top:100%;' : 'top:-130%;');
+      }
+      return { ...d, baseStyle: base, rightStyle: right, detailStyle: detail, veilStyle: vs,
+        onTap: () => this.playDemo(d.id),
+        state: open ? 'Detail · tap to close' : 'Card · tap to open' };
+    });
+
+    const hour = 61;
+    return {
+      coSteps, slots, timeline, orders, stars, noteChips, inspiration, perks,
+      giftSizes, giftRows, profileRows, faqs, payMethods, demos,
+      giftTotalFmt: this.money(giftTotal),
+      giftCountLabel: giftCount + ' of ' + s.giftSize + ' chosen',
+      giftCountFg: giftCount === s.giftSize ? 'rgba(58,35,24,.5)' : '#C2A15C',
+      addGift: () => { this.add('p4', 1); this.go('bag'); },
+      submitReview: () => { this.go('orders'); this.flash('Review posted — thank you'); },
+      paySheet: s.paySheet,
+      openPay: () => this.setState({ paySheet: true }),
+      closePay: () => this.setState({ paySheet: false }),
+      confirmPay: () => { this.setState({ paySheet: false, trackStep: 1 }); this.go('tracking'); this.flash('Payment received · SB-2418'); },
+      toggleInsider: () => { this.setState({ insider: !s.insider }); this.flash(s.insider ? 'Removed from the list' : 'You are on the list'); },
+      insiderBtnLabel: s.insider ? 'On the list · notify me' : 'Join the Insider List',
+      insiderBtnBg: s.insider ? 'rgba(244,236,222,.12)' : '#F4ECDE',
+      insiderBtnFg: s.insider ? '#F4ECDE' : '#2B1810',
+      insiderStatus: s.insider ? 'Inner Circle · member' : 'Inner Circle',
+      insiderStatusLine: s.insider ? 'Next drop opens for you first.' : 'Join for first access to drops.',
+      countdown: [{ v: '02', unit: 'days' }, { v: '11', unit: 'hours' }, { v: '40', unit: 'min' }],
+      isSplash: s.screen === 'splash', isOnboard: s.screen === 'onboard', isOtp: s.screen === 'otp',
+      isHome: s.screen === 'home', isShop: s.screen === 'shop', isProduct: s.screen === 'product',
+      isBag: s.screen === 'bag', isCheckout: s.screen === 'checkout', isTracking: s.screen === 'tracking',
+      isOrders: s.screen === 'orders', isReview: s.screen === 'review', isInspiration: s.screen === 'inspiration',
+      isInsider: s.screen === 'insider', isGift: s.screen === 'gift', isProfile: s.screen === 'profile',
+      isFaq: s.screen === 'faq',
+      showTabs: ['home', 'shop', 'insider', 'bag', 'profile', 'orders', 'inspiration'].indexOf(s.screen) >= 0,
+      screenLabel: (this.SCREENS.find(x => x[0] === s.screen) || ['', ''])[1],
+      nav, tabs, filters, screenIndex, onb, onbDots: onbSteps.map((x, i) => ({ bg: i <= s.onb ? '#3A2318' : 'rgba(58,35,24,.2)' })),
+      otpBoxes: [{ v: '4' }, { v: '9' }, { v: '' }, { v: '' }],
+      products: withHandlers(P.slice(0, 3)), shopList: withHandlers(cats[s.filter] || P),
+      current: { ...cur, priceFmt: this.money(cur.price) },
+      promises: ['100% Natural', 'Small Batch', 'Ethically Sourced'],
+      qty: s.qty, qtyInc: () => this.setState({ qty: s.qty + 1 }), qtyDec: () => this.setState({ qty: Math.max(1, s.qty - 1) }),
+      addToBag: () => { this.add(cur.id, s.qty); this.go('bag'); },
+      bagItems, bagCount: bagItems.reduce((t, i) => t + i.qty, 0),
+      subtotalFmt: this.money(subtotal), shippingFmt: shipping ? this.money(shipping) : 'Free',
+      totalFmt: this.money(subtotal + shipping), toast: s.toast, revealStyle,
+      grindHour: hour, grindPct: Math.round(hour / 72 * 100) + '%'
+    };
+  }
+}
+
+</script>
+</body>
+</html>
